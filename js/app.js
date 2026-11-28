@@ -25,7 +25,9 @@ const A = typeof ABOUT !== "undefined" ? ABOUT : { title: "About", sub: "", desc
 const C = typeof CAREER !== "undefined" ? CAREER : { title: "Career", intro: "", items: [] };
 
 const app = document.getElementById("app");
-const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* 키보드의 곧은 작은따옴표(')를 곡선 따옴표(‘ ’)로 바꿔 보여 준다(사용자 요청 2026-11-29). 앞이 글머리·공백·여는 괄호면 ‘, 그 밖(닫는 따옴표·don't)은 ’ */
+const smartQ = t => t.replace(/(^|[\s(\[{“‘"\/·-])'/g, "$1\u2018").replace(/'/g, "\u2019");
+const esc = s => smartQ(String(s == null ? "" : s)).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const src = f => IMG_DIR + f;
 let view = null;
 
