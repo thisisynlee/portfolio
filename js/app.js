@@ -12,9 +12,9 @@ const IMG_DIR = "images/";
 const LB = Object.assign({ works: "Works", about: "About me", branding: "Branding", product: "Product", campaign: "Campaign", contact: "CONTACT", tab: "LEE YENA · Designer" },
   (typeof SITE !== "undefined" && SITE.labels) || {});
 const SECTIONS = [
-  { id: "branding", name: LB.branding, items: typeof BRANDING !== "undefined" ? BRANDING : [] },
-  { id: "product",  name: LB.product,  items: typeof PRODUCT  !== "undefined" ? PRODUCT  : [] },
-  { id: "campaign", name: LB.campaign, items: typeof CAMPAIGN !== "undefined" ? CAMPAIGN : [] }
+  { id: "branding", name: LB.branding, items: typeof BRANDING !== "undefined" ? BRANDING.filter(p => !p.hidden) : [] },   /* hidden: true 인 작업은 메인·이전/다음에서 숨긴다 */
+  { id: "product",  name: LB.product,  items: typeof PRODUCT  !== "undefined" ? PRODUCT.filter(p => !p.hidden)  : [] },
+  { id: "campaign", name: LB.campaign, items: typeof CAMPAIGN !== "undefined" ? CAMPAIGN.filter(p => !p.hidden) : [] }
 ];
 const PROJECTS = SECTIONS.flatMap(s => s.items.map(p => ({ ...p, cat: s.id })));
 
@@ -34,7 +34,7 @@ document.title = LB.tab;
 { const nw = document.querySelector('nav a[data-n="work"]'), na = document.querySelector('nav a[data-n="about"]'); if (nw) nw.textContent = LB.works; if (na) na.textContent = LB.about; }
 document.getElementById("flabel").textContent = LB.contact;
 { const lg = document.getElementById("logo"), i = S.name.indexOf(".");
-  if (i < 0) lg.textContent = S.name;
+  if (i < 0 || S.logoDot === false) lg.textContent = S.name;
   else { const d = document.createElement("span"); d.className = "dot"; lg.setAttribute("aria-label", S.name);
     lg.append(S.name.slice(0, i), d, S.name.slice(i + 1)); } }  /* 로고의 첫 점(.)을 움직이는 홀로그램 동그라미로 */
 document.getElementById("fname").textContent = S.name;
@@ -107,7 +107,7 @@ mq.addEventListener("change", () => { const h = document.querySelector(".hero");
 /* ---------- 맨 위 검정 소개 영역 (content/site.js 의 intro) ---------- */
 function introHTML() {
   const t = S.intro;
-  if (!t || !t.title) return "";
+  if (!t || !t.title || S.introOn === false) return "";
   return '<div class="intro"><h1>' + esc(t.title).replace(", ", ',<br class="mb"> ') + "</h1>" +
     (t.paragraphs || []).map(x => "<p>" + esc(x).replace(/\n/g, "<br>").replace(/\{m\}/g, '<br class="mb">') + "</p>").join("") +
     ((t.steps && t.steps.length) ? '<div class="steps">' + t.steps.map(x => "<span>" + esc(x) + "</span>").join('<i>→</i>') + "</div>" : "") +

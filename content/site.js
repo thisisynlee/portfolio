@@ -7,6 +7,7 @@ const SITE = {
 
   /* 상단 로고와 하단에 나오는 이름 */
   name: "D.Archive",
+  logoDot: true,            // true = 로고의 점(.)을 홀로그램 동그라미로 / false = 일반 글자 점
 
   /* 하단에 나오는 직함과 소개 한 줄 */
   role: "Visual Designer",
@@ -29,6 +30,7 @@ const SITE = {
   /* ---------- 맨 위 소개 영역 ----------
      title 을 비우면("") 이 영역은 나오지 않습니다.
      paragraphs 는 문단 단위(문단 사이가 한 칸 띄워짐), steps 는 아래 둥근 버튼들입니다. */
+  introOn: true,            // true = 소개 영역 보이기 / false = 숨기기
   intro: {
     title: "Clarity in Brand, Consistency in Experience.",
     /* 줄바꿈: \n = PC·모바일 모두 줄바꿈 / {m} = 모바일에서만 줄바꿈 (앞에 공백을 꼭 두세요) */
