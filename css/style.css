@@ -316,8 +316,10 @@ section.open .card.extra { display: block; }
 .sub.has-tags { margin-bottom: var(--s1); }   /* 태그가 있으면 부제목과 태그 사이를 좁게 */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--s2); }   /* 부제목 아래 태그 */
 /* Role / Scope / Output 표: 왼쪽 이름표, 오른쪽 내용, 위아래 얇은 선 */
-.facts { margin: 0 0 var(--s2); border-bottom: 1px solid var(--line); }
-.fact { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s1); padding: var(--s1) 0; border-top: 1px solid var(--line); font-size: var(--fs-body-m); }
+.facts { margin: 0 0 var(--s2); }   /* 선은 ROLE 아래·OUTPUT 위 두 줄만 (사용자 요청 2026-11-28) */
+.fact { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s1); padding: 0 0 var(--t1); font-size: var(--fs-body-m); }
+.fact.fr { padding-bottom: var(--s1); margin-bottom: var(--s1); border-bottom: 1px solid var(--line); }
+.fact.fo { margin-top: calc(var(--s1) - var(--t1)); padding: var(--s1) 0 0; border-top: 1px solid var(--line); }
 .fact b { font-weight: var(--fw-b); letter-spacing: .02em; }
 .fact span { display: block; }
 .fact span::before { content: "· "; }
@@ -442,7 +444,6 @@ footer { line-height: 22px; }
 .bn .bdesc { margin: 0; }   /* 배너 맨 아래 설명 2줄 (첫 줄의 글, 16px) */
 .detail:not(.about) .bn .desc { font-size: var(--fs-body-l); line-height: var(--lh-body-l); }
 .bn .facts { margin-bottom: 24px; }
-.bn .fact { padding: var(--s1) 0; }
 @media (min-width: 1367px) {
   .bn { position: relative; width: 100%; aspect-ratio: 2400 / 1050; min-height: 640px; overflow: hidden;  display: flex; align-items: center; }   /* PC: 글 덩어리를 배너 세로 가운데로 */
   .bn img { position: absolute; inset: 0; height: 100%; max-height: none; aspect-ratio: auto; object-position: right center; }

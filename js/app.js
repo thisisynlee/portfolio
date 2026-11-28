@@ -177,7 +177,7 @@ function detail(p) {
   const secs = (p.sections && p.sections.length) ? p.sections : [{ images: p.images, desc: p.desc }];
   const hasTags = p.tags && p.tags.length;
   const facts = (p.facts && p.facts.length)
-    ? '<div class="facts">' + p.facts.map(f => '<div class="fact"><b>' + esc(f[0]) + "</b><div>" +
+    ? '<div class="facts">' + p.facts.map(f => '<div class="fact' + (f[0] === "ROLE" ? " fr" : f[0] === "OUTPUT" ? " fo" : "") + '"><b>' + esc(f[0]) + "</b><div>" +
         (Array.isArray(f[1]) ? f[1].map(t => "<span>" + esc(t) + "</span>").join("") : esc(f[1])) + "</div></div>").join("") + linkRow + "</div>" : "";
   const back = '<a class="back" href="#' + p.cat + '">← ' + esc(SECTIONS.find(s => s.id === p.cat).name) + "</a>";   /* 이미지 왼쪽 끝선에 맞춰 맨 위에 둔다 */
   const top = "<h1>" + esc(p.title) + '</h1><p class="sub' + (hasTags ? " has-tags" : "") + '">' + sub + "</p>" +
