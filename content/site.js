@@ -28,15 +28,16 @@ const SITE = {
   },
 
   /* ---------- 맨 위 소개 영역 ----------
+     introOn 을 false 로 바꾸면 소개 영역이 잠시 숨겨집니다(글은 그대로).
      title 을 비우면("") 이 영역은 나오지 않습니다.
      paragraphs 는 문단 단위(문단 사이가 한 칸 띄워짐), steps 는 아래 둥근 버튼들입니다. */
   introOn: true,            // true = 소개 영역 보이기 / false = 숨기기
   intro: {
-    title: "Clarity in Brand, Consistency in Experience.",
+    title: "Define. Design. Deliver.",
     /* 줄바꿈: \n = PC·모바일 모두 줄바꿈 / {m} = 모바일에서만 줄바꿈 (앞에 공백을 꼭 두세요) */
     paragraphs: [
-      "브랜드의 핵심 기준을 세워 {m}이를 프로덕트와 캠페인의 모든 접점으로 확장합니다. \n" +
-      "사용자에게는 일관된 경험을 제공하고, {m}팀에게는 반복 활용할 수 있는 가이드와 구조를 남깁니다."
+      "브랜드, 프로덕트, 캠페인을 {m}주도한 경험이 있는 디자이너입니다.\n" +
+      "문제를 정의하고, 기준을 세우고, {m}구조를 설계해 디자인과 운영으로 연결합니다."
     ],
     steps: ["Define", "Structure", "Design", "Operate"]
   },
@@ -46,7 +47,7 @@ const SITE = {
      heroOn 을 false 로 바꾸면 영상이 잠시 꺼집니다(파일은 그대로).
      파일 이름을 비워두면("") 영역 자체가 나오지 않습니다.
      크기: PC 영상 1920 x 840 / 이미지 2400 x 1050, 모바일 영상 1080 x 1350 / 이미지 1200 x 1500 */
-  heroOn: true,            // true = 영상 보이기(한 번 재생 후 접힘) / false = 숨기기
-  hero: "hero.mp4",        // PC 화면용
-  heroMobile: "hero-mobile.mp4"   // 모바일용 (비워두면 위 파일을 그대로 씁니다)
+  heroOn: true,            // true = 영상 보이기 / false = 숨기기
+  hero: "hero.mp4",                // PC 화면용
+  heroMobile: "hero-mobile.mp4"           // 모바일용 (비워두면 위 파일을 그대로 씁니다)
 };
