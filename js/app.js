@@ -252,14 +252,14 @@ function route() {
   /* 상단 메뉴에서 지금 보고 있는 곳을 진하게 표시 */
   const cur = id === "about" ? "about" : id === "career" ? "career" : id ? "work" : "";
   document.querySelectorAll("header nav a").forEach(a => a.classList.toggle("on", a.dataset.n === cur));
-  if (p) { detail(p); view = "detail"; window.scrollTo(0, 0); return; }
-  if (id === "about")  { aboutPage();  view = "about";  window.scrollTo(0, 0); return; }
-  if (id === "career") { careerPage(); view = "career"; window.scrollTo(0, 0); return; }
-  if (view !== "home") { home(); view = "home"; window.scrollTo(0, 0); }
+  if (p) { detail(p); view = "detail"; window.scrollTo({ top: 0, behavior: "instant" }); return; }
+  if (id === "about")  { aboutPage();  view = "about";  window.scrollTo({ top: 0, behavior: "instant" }); return; }
+  if (id === "career") { careerPage(); view = "career"; window.scrollTo({ top: 0, behavior: "instant" }); return; }
+  if (view !== "home") { home(); view = "home"; window.scrollTo({ top: 0, behavior: "instant" }); }
   /* 누른 섹션명은 진하게(볼드) 유지 */
   document.querySelectorAll(".jump a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
   const el = id && document.getElementById(id);
-  if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  if (el) el.scrollIntoView(); else window.scrollTo({ top: 0, behavior: "instant" });
 }
 /* ---------- 이미지 저장 막기(사용자 요청): 우클릭 메뉴·끌어서 저장·모바일 길게 눌러 저장을 막는다. 캡처까지는 막을 수 없다 ---------- */
 document.addEventListener("contextmenu", e => { if (e.target.closest("img, video, .ph, .lightbox")) e.preventDefault(); });
