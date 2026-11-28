@@ -460,7 +460,7 @@ footer { line-height: 22px; }
 .detail:not(.about) .bn.dark .desc { color: inherit; }
 .detail:not(.about) .desc .hl, .detail:not(.about) .desc .bd { font-weight: var(--fw-b); }
 .detail:not(.about) .st { letter-spacing: var(--ls-body); word-break: keep-all; margin-bottom: var(--st-gap); }   /* 소제목은 검정(--text), 본문과의 간격 8→12px */
-@media (prefers-color-scheme: dark) { .bn.light { --desc: #3a3a3a; --hl: #e9edff; } }   /* 다크 모드에서도 밝은 배너 위 본문은 어둡게(밝은 화면의 --desc 와 같은 값으로 맞춰 둠) */
+@media (prefers-color-scheme: dark) and (min-width: 1367px) { .bn.light { --desc: #3a3a3a; --hl: #e9edff; } }   /* 다크 모드에서도 밝은 배너 "위에 글이 올라가는" 넓은 화면(1367px~)에서만 본문을 어둡게. 모바일·좁은 화면은 글이 어두운 바탕 위라 흰 글씨 그대로(사용자 요청 2026-11-29) */
 
 /* ---------- 메인 영상: 스크롤하면 작업 목록이 영상을 덮으며 올라온다 (사용자 요청 2026-11-28) ---------- */
 .hero { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hh, 64px)); z-index: 0; }
