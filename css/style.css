@@ -497,4 +497,4 @@ footer { line-height: 22px; }
 }
 
 /* 영상이 끝난 뒤 양옆으로 갈라지는 두 조각 (js/app.js heroEnd, 사용자 선택 2026-11-29) */
-.hsplit { position: fixed; width: 50%; z-index: 40; transition: transform .9s cubic-bezier(.77, 0, .18, 1); pointer-events: none; }
+.hsplit { position: fixed; width: 50%; z-index: 40; transition: transform .9s cubic-bezier(.77, 0, .18, 1), opacity .9s ease-in; pointer-events: none; }

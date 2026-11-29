@@ -94,7 +94,7 @@ function heroEnd(hero) {   /* 영상이 끝나면(PC·모바일 모두) 영상�
   }
   const mk = left => { const d = document.createElement("div"); d.className = "hsplit"; d.style.cssText = "top:" + r.top + "px;height:" + r.height + "px;" + (left ? "left:0;" : "right:0;") + "background:url(" + img + ") " + (left ? "left" : "right") + " top/" + r.width + "px " + r.height + "px no-repeat"; document.body.appendChild(d); return d; };
   const a = mk(true), b = mk(false); hero.remove();
-  requestAnimationFrame(() => requestAnimationFrame(() => { a.style.transform = "translateX(-100%)"; b.style.transform = "translateX(100%)"; }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { a.style.transform = "translateX(-100%)"; b.style.transform = "translateX(100%)"; a.style.opacity = b.style.opacity = "0"; }));   /* 갈라지는 동안 이름이 점점 연해짐(사용자 요청 2026-11-29) */
   setTimeout(() => { a.remove(); b.remove(); }, 1000);
 }
 function heroWatch() {
