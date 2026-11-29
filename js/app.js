@@ -73,15 +73,29 @@ function heroInner() {
     : '<img src="' + u + '" alt="" onerror="this.remove()">';
 }
 /* 영상 자동재생: 아이폰·사파리는 소리 없음(muted)을 코드로 한 번 더 지정해야 확실히 재생된다. 절전 모드 등으로 막히면 첫 터치·스크롤 때 다시 재생한다. */
+const HERO_CUT = 0;   /* 영상이 이 초에 도달하면 열린다(이름 장면 전). 0 = 끝까지 */
 let heroDone = false;   /* 영상 자리를 한 번 지나갔으면 새로고침 전까지 다시 보여주지 않는다 */
 /* 영상은 마지막 장면(이름 + 3열 틀)에서 멈춘다. 스크롤해서 소개 글이 영상을 완전히 덮으면 영상 자리를 없애고, 화면이 튀지 않게 스크롤 위치를 맞춘다. */
-function heroEnd(hero) {   /* 영상이 끝나면(PC·모바일 모두) 영상 자리가 접히며 사라지고 소개 글이 바로 올라온다 */
+function heroEnd(hero) {   /* 영상이 끝나면(PC·모바일 모두) 영상이 양옆으로 갈라져 열리며 소개 글이 드러난다 */
   if (heroDone) return; heroDone = true;
   const h = hero.offsetHeight;
   if (window.scrollY > 10) { hero.remove(); window.scrollTo({ top: Math.max(0, window.scrollY - h), behavior: "instant" }); return; }   /* 이미 스크롤했다면 화면이 튀지 않게 바로 제거 */
-  hero.style.cssText += ";transition:height .7s cubic-bezier(.3,.7,.2,1);height:" + h + "px;aspect-ratio:auto";
-  requestAnimationFrame(() => requestAnimationFrame(() => { hero.style.height = "0px"; }));
-  setTimeout(() => hero.remove(), 760);
+  /* 영상 마지막 장면을 왼쪽·오른쪽 두 조각으로 만들어 양옆으로 갈라지며 열린다 (사용자 선택, 2026-11-29). 실패하면 예전처럼 접힌다 */
+  const v = hero.querySelector("video"), r = hero.getBoundingClientRect();
+  let img = ""; try {
+    const c = document.createElement("canvas"), k = Math.min(2, window.devicePixelRatio || 1); c.width = Math.round(r.width * k); c.height = Math.round(r.height * k);
+    const vw = v.videoWidth, vh = v.videoHeight, sc = Math.max(c.width / vw, c.height / vh), dw = vw * sc, dh = vh * sc;
+    c.getContext("2d").drawImage(v, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh); img = c.toDataURL("image/jpeg", 0.9);
+  } catch (e) { img = ""; }
+  if (!img || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hero.style.cssText += ";transition:height .7s cubic-bezier(.3,.7,.2,1);height:" + h + "px;aspect-ratio:auto";
+    requestAnimationFrame(() => requestAnimationFrame(() => { hero.style.height = "0px"; }));
+    setTimeout(() => hero.remove(), 760); return;
+  }
+  const mk = left => { const d = document.createElement("div"); d.className = "hsplit"; d.style.cssText = "top:" + r.top + "px;height:" + r.height + "px;" + (left ? "left:0;" : "right:0;") + "background:url(" + img + ") " + (left ? "left" : "right") + " top/" + r.width + "px " + r.height + "px no-repeat"; document.body.appendChild(d); return d; };
+  const a = mk(true), b = mk(false); hero.remove();
+  requestAnimationFrame(() => requestAnimationFrame(() => { a.style.transform = "translateX(-100%)"; b.style.transform = "translateX(100%)"; }));
+  setTimeout(() => { a.remove(); b.remove(); }, 1000);
 }
 function heroWatch() {
   const hero = document.querySelector(".hero"); if (!hero) return;
@@ -99,6 +113,8 @@ function heroWatch() {
 function playHero() {
   const v = document.querySelector(".hero video"); if (!v) return;
   v.addEventListener("ended", () => { const hero = v.closest(".hero"); if (hero) heroEnd(hero); });
+  /* 이름(LEE YENA) 장면이 나오기 전, 태그가 흩어지는 순간(3.1초)에 바로 열린다 (사용자 요청 2026-11-29 '이름 없는 버전'). 0 으로 두면 영상 끝까지 보고 열린다. 영상을 바꾸면 이 초도 확인할 것 */
+  if (HERO_CUT > 0) v.addEventListener("timeupdate", () => { if (v.currentTime >= HERO_CUT) { const hero = v.closest(".hero"); if (hero) heroEnd(hero); } });
   v.muted = true; v.defaultMuted = true; v.setAttribute("playsinline", "");
   const go = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   go();
@@ -110,7 +126,7 @@ mq.addEventListener("change", () => { const h = document.querySelector(".hero");
 function introHTML() {
   const t = S.intro;
   if (!t || !t.title || S.introOn === false) return "";
-  return '<div class="intro"><h1>' + esc(t.title).replace(", ", ',<br class="mb"> ') + "</h1>" +
+  return '<div class="intro"><h1 aria-label="' + esc(t.title) + '">' + (() => { const h = esc(t.title).replace(", ", ',<br class="mb"> '), i = h.lastIndexOf("."); return (i < 0 || S.logoDot === false) ? h : h.slice(0, i) + '<span class="hdot" aria-hidden="true"></span>' + h.slice(i + 1); })() + "</h1>" +
     (t.paragraphs || []).map(x => "<p>" + esc(x).replace(/\n/g, "<br>").replace(/\{m\}/g, '<br class="mb">') + "</p>").join("") +
     ((t.steps && t.steps.length) ? '<div class="steps">' + t.steps.map((x, i) => "<span><em>" + String(i + 1).padStart(2, "0") + "</em>" + esc(x) + "</span>").join("") + "</div>" : "") +
     "</div>";
@@ -128,7 +144,7 @@ function home() {
     const shown = list.length > 3 && list.length % 3 ? list.length - list.length % 3 : list.length;   /* 줄이 덜 찬 나머지는 more 로 숨김 */
     list.forEach((p, k) => {
       h += '<a class="card' + (k >= shown ? " extra" : "") + '" href="#' + esc(p.id) + '"><div class="t">' +
-        (p.thumb ? '<img src="' + esc(src(p.thumb)) + '" alt="' + esc(p.title) + '" onerror="this.remove()">' : "<span>IMAGE</span>") +
+        (p.thumb ? ((s === SECTIONS[0] && k === 0 && p.thumbBig) ? '<picture><source media="(min-width: 761px)" srcset="' + esc(src(p.thumbBig)) + '">' : "") + '<img src="' + esc(src(p.thumb)) + '" alt="' + esc(p.title) + '" onerror="this.remove()">' + ((s === SECTIONS[0] && k === 0 && p.thumbBig) ? "</picture>" : "") : "<span>IMAGE</span>") +
         "</div><b>" + esc(p.title) + "</b>" + (p.sub ? '<span class="s">' + esc(p.sub) + "</span>" : "") + "</a>";
     });
     h += "</div>" + (shown < list.length ? '<button type="button" class="more">more</button>' : "") + "</section>";

@@ -220,6 +220,8 @@ header {
 /* ---------- 맨 위 소개 영역 (흰 배경 + 검은 글씨. 제목은 크게, 나머지 13~14px) ---------- */
 .intro { color: var(--text); background: var(--bg); padding: var(--s3) max(var(--pad), calc((100% - 1400px) / 2)); }
 .intro h1 { margin: 0 0 var(--s2); font-size: var(--fs-headline); font-weight: var(--fw-b); letter-spacing: -.04em; word-break: keep-all; }
+.intro h1 .hdot { display: inline-block; width: .15em; height: .15em; margin: 0 .03em 0 .02em; border-radius: 50%; background: linear-gradient(135deg, #6fe3f5, #b79bff, #ff9fd0, #ffd98a, #6fe3f5, #b79bff); background-size: 300% 300%; animation: dotflow 3s linear infinite; }   /* 제목의 마지막 마침표 하나만: 로고 점과 같은 홀로그램 동그라미 (사용자 선택 B, 2026-11-29. 로고 점 숨김 설정 logoDot 도 따름) */
+@media (prefers-reduced-motion: reduce) { .intro h1 .hdot { animation: none; } }
 .intro p { margin: 0 0 var(--s1); font-size: var(--fs-body-m); color: var(--text); word-break: keep-all; }
 .intro .steps { margin-top: var(--s2); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--text); }   /* 4단계: 선 아래 4칸 (사용자 요청 2026-11-29, 예전 알약 버튼은 뺌) */
 .intro .steps span { padding: 12px 0 0; font-size: var(--fs-body-m); font-weight: var(--fw-b); }
@@ -270,6 +272,7 @@ section.open .card.extra { display: block; }
   color: #bbb; font-size: var(--fs-body-s); letter-spacing: .1em;
 }
 .t img { width: 100%; height: 100%; object-fit: cover; }
+.t picture { display: contents; }   /* 큰 카드용 썸네일(thumbBig)을 PC 에서만 쓰기 위한 감싸개 */
 
 /* 썸네일 호버 효과 (사용자 요청 2026-11-27, 마우스가 있는 PC 에서만): 올린 카드가 4px 살짝 위로 떠오름. 밑줄·흐림·색 없음. */
 @media (hover: hover) {
@@ -492,3 +495,6 @@ footer { line-height: 22px; }
   #work > section:first-child .grid .card:nth-child(2) { grid-column: 3; grid-row: 1; }
   #work > section:first-child .grid .card:nth-child(3) { grid-column: 3; grid-row: 2; }
 }
+
+/* 영상이 끝난 뒤 양옆으로 갈라지는 두 조각 (js/app.js heroEnd, 사용자 선택 2026-11-29) */
+.hsplit { position: fixed; width: 50%; z-index: 40; transition: transform .9s cubic-bezier(.77, 0, .18, 1); pointer-events: none; }
