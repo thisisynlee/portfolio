@@ -38,7 +38,13 @@ document.getElementById("flabel").textContent = LB.contact;
 { const lg = document.getElementById("logo"), i = S.name.indexOf(".");
   if (i < 0 || S.logoDot === false) lg.textContent = S.name;
   else { const d = document.createElement("span"); d.className = "dot"; lg.setAttribute("aria-label", S.name);
-    lg.append(S.name.slice(0, i), d, S.name.slice(i + 1)); } }  /* 로고의 첫 점(.)을 움직이는 홀로그램 동그라미로 */
+    const a = S.name.slice(0, i), b = S.name.slice(i + 1), full = String(S.nameFull || ""), sp = full.indexOf(" "), ex = sp > 0 ? full.slice(a.length, sp) : "";
+    if (ex && full === a + ex + " " + b && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      /* 처음엔 "Design Archive" 로 보이다가 "esign" 이 접혀 사라지고 빈칸이 홀로그램 점이 되어 D.Archive 로 (사용자 요청 2026-11-29, content/site.js 의 nameFull) */
+      const e = document.createElement("span"), g = document.createElement("span"); e.className = "ex"; [...ex].forEach((c, k) => { const l = document.createElement("i"); l.textContent = c; l.style.setProperty("--k", k); e.append(l); }); g.className = "sp";
+      lg.classList.add("lgmo"); lg.append(a, e, g, d, b);
+      setTimeout(() => lg.classList.remove("lgmo"), 1000);
+    } else lg.append(a, d, b); } }  /* 로고의 첫 점(.)을 움직이는 홀로그램 동그라미로 */
 document.getElementById("fname").textContent = S.name;
 document.getElementById("frole").innerHTML = esc(S.role) + "<br>" + esc(S.tagline);
 document.getElementById("fcopy").textContent = "© " + new Date().getFullYear() + " " + S.name;

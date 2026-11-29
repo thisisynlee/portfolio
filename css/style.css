@@ -425,6 +425,15 @@ footer b { display: block; color: var(--text); font-weight: var(--fw-b); letter-
 .logo .dot { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: linear-gradient(135deg, #6fe3f5, #b79bff, #ff9fd0, #ffd98a, #6fe3f5, #b79bff); background-size: 300% 300%; animation: dotflow 3s linear infinite; }  /* 로고 점: 6px 홀로그램 동그라미, 색이 흐름(예외 크기) */
 @keyframes dotflow { to { background-position: 100% 100%; } }
 @media (prefers-reduced-motion: reduce) { .logo .dot { animation: none; } }
+/* 로고 모션: Design Archive → D.Archive (js/app.js 로고 블록, 사용자 요청 2026-11-29). 글자가 옆으로 샤샤삭 빠지고 Archive 가 따라 붙는다 */
+.logo .ex { display: inline-block; max-width: 3em; overflow: hidden; white-space: nowrap; vertical-align: top; transition: max-width .4s cubic-bezier(.6, 0, .2, 1) .12s; }
+.logo .ex i { display: inline-block; font-style: normal; transition: transform .26s cubic-bezier(.5, 0, .9, .4) calc((5 - var(--k)) * 28ms), opacity .2s ease calc((5 - var(--k)) * 28ms); }
+.logo .sp { display: inline-block; width: .3em; vertical-align: top; transition: width .4s cubic-bezier(.6, 0, .2, 1) .12s; }
+.logo .dot { transition: width .34s cubic-bezier(.3, .7, .2, 1) .26s, margin .34s cubic-bezier(.3, .7, .2, 1) .26s, transform .34s cubic-bezier(.3, .7, .2, 1) .26s; }
+.logo:not(.lgmo) .ex { max-width: 0; }
+.logo:not(.lgmo) .ex i { transform: translateX(-1.1em); opacity: 0; }
+.logo:not(.lgmo) .sp { width: 0; }
+.logo.lgmo .dot { width: 0; margin: 0; transform: scale(0); }
 .intro h1 { line-height: var(--lh-headline); }
 .intro p { font-size: var(--fs-body-l); line-height: var(--lh-body-l); letter-spacing: var(--ls-body); word-break: keep-all; font-weight: var(--fw); color: var(--desc); }   /* 메인 소개 문단: 상세 본문과 같은 모양 (사용자 요청 2026-11-28) */
 .intro .steps span { line-height: var(--lh-body-m); }

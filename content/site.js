@@ -7,6 +7,7 @@ const SITE = {
 
   /* 상단 로고와 하단에 나오는 이름 */
   name: "D.Archive",
+  nameFull: "Design Archive",   /* 로고 모션용 풀네임: 처음에 이 글이 보이다가 D.Archive 로 줄어듭니다. 비우면 모션 없이 D.Archive */
   logoDot: true,            // true = 로고의 점(.)을 홀로그램 동그라미로 / false = 일반 글자 점
 
   /* 하단에 나오는 직함과 소개 한 줄 */
