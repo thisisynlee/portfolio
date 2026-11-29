@@ -30,7 +30,7 @@ const SITE = {
   /* ---------- 맨 위 소개 영역 ----------
      introOn 을 false 로 바꾸면 소개 영역이 잠시 숨겨집니다(글은 그대로).
      title 을 비우면("") 이 영역은 나오지 않습니다.
-     paragraphs 는 문단 단위(문단 사이가 한 칸 띄워짐), steps 는 아래 둥근 버튼들입니다. */
+     paragraphs 는 문단 단위(문단 사이가 한 칸 띄워짐), steps 는 아래 선 밑에 번호와 함께 나열되는 단계들입니다. */
   introOn: true,            // true = 소개 영역 보이기 / false = 숨기기
   intro: {
     title: "Define. Design. Deliver.",
@@ -39,7 +39,7 @@ const SITE = {
       "브랜드, 프로덕트, 캠페인을 {m}주도한 경험이 있는 디자이너입니다.\n" +
       "문제를 정의하고, 기준을 세우고, {m}구조를 설계해 디자인과 운영으로 연결합니다."
     ],
-    steps: ["Define", "Structure", "Design", "Operate"]
+    steps: ["Define", "Structure", "Design", "Deliver", "Operate"]
   },
 
   /* ---------- 맨 위 큰 이미지 (영상 / GIF / 이미지 모두 가능) ----------

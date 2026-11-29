@@ -135,8 +135,8 @@
 
   /* 글자 크기 (모든 글자 크기는 이 값만 씁니다. 구글 Material 이름 방식)
      줄 높이는 소수점이 없는 px 로, 파일 맨 아래 "줄 높이" 블록에 있습니다. */
-  --fs-headline: 32px;   /* 소개 제목 (모바일 --fs-headline-m) */
-  --fs-headline-m: 24px;
+  --fs-headline: 112px;   /* 소개 제목 (1200px 이하 88px · 960px 이하 64px 로 줄어듦, 모바일 --fs-headline-m) */
+  --fs-headline-m: 44px;
   --fs-title: 18px;      /* 썸네일 제목, 상세 제목 */
   --fs-body-l: 16px;     /* 작업 상세 설명 본문, 메인 소개 문단 (소제목은 --fs-title 18px). 모바일은 --fs-body-l-m */
   --fs-body-l-m: 15px;   /* 위 본문의 모바일(760px 이하) 크기 */
@@ -144,8 +144,8 @@
   --fs-body-s: 12px;     /* 연도, 기여도, 알약 버튼, 이전/다음 */
   --fs-label: 12px;      /* 태그 */
   /* 줄 높이 (글자 크기와 한 쌍. 소수점 없는 px) */
-  --lh-headline: 40px;
-  --lh-headline-m: 36px;
+  --lh-headline: 112px;
+  --lh-headline-m: 48px;
   --lh-title: 26px;
   --lh-body-l: 28px;
   --lh-body-l-m: 26px;
@@ -219,14 +219,16 @@ header {
 
 /* ---------- 맨 위 소개 영역 (흰 배경 + 검은 글씨. 제목은 크게, 나머지 13~14px) ---------- */
 .intro { color: var(--text); background: var(--bg); padding: var(--s3) max(var(--pad), calc((100% - 1400px) / 2)); }
-.intro h1 { margin: 0 0 var(--s2); font-size: var(--fs-headline); font-weight: var(--fw-b); letter-spacing: -.01em; word-break: keep-all; }
+.intro h1 { margin: 0 0 var(--s2); font-size: var(--fs-headline); font-weight: var(--fw-b); letter-spacing: -.04em; word-break: keep-all; }
 .intro p { margin: 0 0 var(--s1); font-size: var(--fs-body-m); color: var(--text); word-break: keep-all; }
-.intro .steps { margin-top: var(--s2); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.intro .steps span { border: 1px solid var(--text); border-radius: 999px; padding: 6px 12px; font-size: var(--fs-body-s); font-weight: var(--fw-b); }
-.intro .steps i { font-style: normal; font-size: var(--fs-body-s); color: var(--muted); padding: 0 2px; }
+.intro .steps { margin-top: var(--s2); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--text); }   /* 4단계: 선 아래 4칸 (사용자 요청 2026-11-29, 예전 알약 버튼은 뺌) */
+.intro .steps span { padding: 12px 0 0; font-size: var(--fs-body-m); font-weight: var(--fw-b); }
+.intro .steps em { font-style: normal; font-weight: var(--fw); color: var(--muted); margin-right: 12px; }
+@media (max-width: 1200px) { :root { --fs-headline: 88px; --lh-headline: 88px; } }
+@media (max-width: 960px) { :root { --fs-headline: 64px; --lh-headline: 64px; } }
 .intro + .jump { margin-top: 0; }
 /* 섹션 바로가기 줄 위의 얇은 선: 썸네일 시작점에서 오른쪽 끝(썸네일 끝)까지 */
-.jump::before { content: ""; position: absolute; top: 0; height: 1px; background: var(--line); left: max(var(--pad), calc((100% - 1400px) / 2)); right: max(var(--pad), calc((100% - 1400px) / 2)); }
+.jump::before { content: ""; display: none; position: absolute; top: 0; height: 1px; background: var(--line); left: max(var(--pad), calc((100% - 1400px) / 2)); right: max(var(--pad), calc((100% - 1400px) / 2)); }
 
 /* ---------- 메인 큰 이미지 / 영상 ---------- */
 .hero {
@@ -247,6 +249,7 @@ header {
 /* ---------- 섹션 제목 + 그리드(웹 3열) ---------- */
 section { padding: 0 var(--pad); margin-top: var(--gy); }   /* 섹션 사이도 썸네일 세로 간격(--gy)과 같게 → 3개 섹션이 하나의 그리드처럼 이어짐 */
 #work { padding-top: var(--s1); }
+#work > section:first-child { margin-top: 0; }   /* 바로가기 줄 바로 아래에 첫 썸네일이 붙음 (사용자 요청 2026-11-29) */
 .mb { display: none; }
 h2 { display: none; max-width: 1400px; margin: 0 auto var(--s2); font-size: var(--fs-title); font-weight: var(--fw-b); letter-spacing: .02em; text-align: center; }   /* 섹션 제목 20px 볼드, 가운데 정렬 */
 .grid {
@@ -387,8 +390,9 @@ footer b { display: block; color: var(--text); font-weight: var(--fw-b); letter-
   .mb { display: inline; }
   .jump { justify-content: center; }   /* 모바일: 섹션 바로가기는 가운데 */
   .intro h1 { font-size: var(--fs-headline-m); }   /* 모바일: 24px 로 두 줄에 맞추고, 두 줄 사이를 더 넓게 */
-  .intro .steps span { padding: 6px 10px; }
-  .intro .steps i { padding: 0; }
+  .intro { padding-top: var(--s2); padding-bottom: var(--s1); }   /* 모바일: 소개 영역을 줄이고, 글→선→Branding→썸네일 간격을 모두 32px 로 맞춤(사용자 요청 2026-11-29) */
+  .intro .steps { display: block; }   /* 모바일: 5단계 글자는 숨기고 진한 선만 남김 (스크롤이 길어져서, 사용자 요청 2026-11-29) */
+  .intro .steps span { display: none; }
   .detail, .detail.about { padding: var(--s2) var(--pad) 0; grid-template-columns: 1fr; gap: var(--s2); }
   footer { flex-direction: column; gap: var(--s1); }   /* 하단: 이름 → Contact 순서로 아래로 */
   .detail.about .info { order: 1; }   /* 모바일 About: 사진이 위, 글이 아래 */
@@ -415,12 +419,12 @@ footer b { display: block; color: var(--text); font-weight: var(--fw-b); letter-
 .bar nav a, .jump a { line-height: var(--lh-body-m); }
 .sub, .meta, .nav2 { line-height: var(--lh-body-s); }
 .logo { line-height: var(--lh-logo); }                      /* 예외 */
-.logo .dot { display: inline-block; width: 6px; height: 6px; margin: 0 1px; border-radius: 50%; background: linear-gradient(135deg, #6fe3f5, #b79bff, #ff9fd0, #ffd98a, #6fe3f5, #b79bff); background-size: 300% 300%; animation: dotflow 3s linear infinite; }  /* 로고 점: 6px 홀로그램 동그라미, 색이 흐름(예외 크기) */
+.logo .dot { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: linear-gradient(135deg, #6fe3f5, #b79bff, #ff9fd0, #ffd98a, #6fe3f5, #b79bff); background-size: 300% 300%; animation: dotflow 3s linear infinite; }  /* 로고 점: 6px 홀로그램 동그라미, 색이 흐름(예외 크기) */
 @keyframes dotflow { to { background-position: 100% 100%; } }
 @media (prefers-reduced-motion: reduce) { .logo .dot { animation: none; } }
 .intro h1 { line-height: var(--lh-headline); }
 .intro p { font-size: var(--fs-body-l); line-height: var(--lh-body-l); letter-spacing: var(--ls-body); word-break: keep-all; font-weight: var(--fw); color: var(--desc); }   /* 메인 소개 문단: 상세 본문과 같은 모양 (사용자 요청 2026-11-28) */
-.intro .steps span, .intro .steps i { line-height: var(--lh-pill); }   /* 예외: 알약 버튼 */
+.intro .steps span { line-height: var(--lh-body-m); }
 .card b { line-height: var(--lh-card); }                    /* 예외: 썸네일 제목은 촘촘하게 */
 .card .s { line-height: var(--lh-card-s); }                   /* 예외: 썸네일 서브 설명은 촘촘하게 */
 .st { line-height: var(--lh-st); }                        /* 예외: 상세 소제목 18px 에 맞춘 행간 */
@@ -476,4 +480,15 @@ footer { line-height: 22px; }
 /* 본문(Body Large) 모바일 크기: 760px 이하에서 --fs-body-l-m · --lh-body-l-m 을 쓴다(처음엔 PC 와 같은 16px · 26px, 사용자 요청 2026-11-29) */
 @media (max-width: 760px) {
   .intro p, .detail:not(.about) .desc, .detail:not(.about) .bn .desc { font-size: var(--fs-body-l-m); line-height: var(--lh-body-l-m); }
+}
+
+/* ---------- 첫 섹션(Branding): 큰 한 컷 + 작은 두 컷 (PC 만, 사용자 요청 2026-11-29) ----------
+   큰 카드는 가로 2칸 · 세로 2줄. 큰 사진 아래선이 오른쪽 두 번째 작은 사진 아래선과 맞게 사진이 남는 높이를 채움(약 3:2). */
+@media (min-width: 761px) {
+  #work > section:first-child .grid { row-gap: var(--s2); }
+  #work > section:first-child .grid .card:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; display: flex; flex-direction: column; }
+  #work > section:first-child .grid .card:nth-child(1) .t { flex: 1 1 auto; aspect-ratio: auto; position: relative; min-height: 0; }
+  #work > section:first-child .grid .card:nth-child(1) .t img { position: absolute; inset: 0; }
+  #work > section:first-child .grid .card:nth-child(2) { grid-column: 3; grid-row: 1; }
+  #work > section:first-child .grid .card:nth-child(3) { grid-column: 3; grid-row: 2; }
 }

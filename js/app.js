@@ -112,7 +112,7 @@ function introHTML() {
   if (!t || !t.title || S.introOn === false) return "";
   return '<div class="intro"><h1>' + esc(t.title).replace(", ", ',<br class="mb"> ') + "</h1>" +
     (t.paragraphs || []).map(x => "<p>" + esc(x).replace(/\n/g, "<br>").replace(/\{m\}/g, '<br class="mb">') + "</p>").join("") +
-    ((t.steps && t.steps.length) ? '<div class="steps">' + t.steps.map(x => "<span>" + esc(x) + "</span>").join('<i>→</i>') + "</div>" : "") +
+    ((t.steps && t.steps.length) ? '<div class="steps">' + t.steps.map((x, i) => "<span><em>" + String(i + 1).padStart(2, "0") + "</em>" + esc(x) + "</span>").join("") + "</div>" : "") +
     "</div>";
 }
 
