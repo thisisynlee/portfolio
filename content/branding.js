@@ -46,8 +46,8 @@ const BRANDING = [
       ["ROLE", "BX 디자인 및 브랜드 시스템 구축 총괄"],
       ["DEFINE", "브랜드 아이덴티티와 에셋 정의"],
       ["STRUCTURE", "온·오프라인 브랜드 통합 가이드라인 수립"],
-      ["DESIGN", "디지털 서비스, 프로모션, 현장 제작물 전반 적용"],
-      ["OPERATE", "디자인 퀄리티 컨트롤(QA) 및 가이드 지속 업데이트"],
+      ["DESIGN", "서비스, 프로모션, 현장 제작물 전반 적용"],
+      ["OPERATE", "디자인 퀄리티 컨트롤 및 가이드 업데이트"],
       ["OUTPUT", ["통합 브랜드 가이드북(Brand Guideline)", "재사용 가능한 확장형 디자인 시스템(Design System)"]]
     ],
     thumb:  "branding-01/thumb.jpg",
