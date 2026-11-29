@@ -11,7 +11,7 @@
 ## 1. 작업 위치
 - 모든 파일 작업과 명령은 **이 폴더에서만** 한다: `/Users/yena/Documents/Portfolio`
   (device_bash 에서는 `$HOME/mnt/Portfolio`). 이 폴더 밖의 파일은 건드리지 않는다.
-- 이 폴더의 사이트는 GitHub Pages 로 공개된다. 저장소: `thisishiyens/portfolio` (branch: `main`)
+- 이 폴더의 사이트는 GitHub Pages 로 공개된다. 저장소: `thisisynlee/portfolio` (branch: `main`)
   (예전 계정 `yess19600-maker` 에서 옮겨졌다. 맥 폴더의 원격 주소는 이미 새 주소로 맞춰 두었다.)
 
 ## 2. 폴더 구조 (사용자가 코드 편집기에서 급히 고칠 수 있게 나뉘어 있다)
@@ -112,15 +112,15 @@ _backup/          예전 버전 (공개하지 않음)
 그래서 저장 기록은 맥 폴더에서 만들고, 올리기만 클라우드 쪽에서 한다.
 
 **선행 조건 (이미 완료됨. 실패하면 사용자에게 아래를 쉬운 말로 안내):**
-- claude.ai 설정 → 커넥터에서 GitHub(계정 `thisishiyens`) 연결
-- Claude GitHub 앱이 `thisishiyens/portfolio` 에 설치됨 (https://github.com/apps/claude/installations/select_target)
+- claude.ai 설정 → 커넥터에서 GitHub(계정 `thisisynlee`) 연결
+- Claude GitHub 앱이 `thisisynlee/portfolio` 에 설치됨 (https://github.com/apps/claude/installations/select_target)
 - `list_repos` 가 이 저장소를 보여 주고 `can_push: true` 여야 한다.
 
 **세션마다 처음 한 번:**
 - `device_request_delete_permission` 으로 이 폴더의 삭제를 허용받는다. (맥 폴더의 git 이 임시 잠금 파일 `.git/index.lock` 을
   지우지 못해 다음 git 명령이 "File exists" 로 막히기 때문. 사용자가 거절하면 잠금 파일을 `.git/stale-index-lock` 로 이름만 바꿔 우회한다.)
-- `add_repo`(owner=thisishiyens, repo=portfolio, access=push) 로 클라우드에 저장소를 붙이고
-  `git clone --depth 1 https://github.com/thisishiyens/portfolio /home/claude/portfolio` 를 **한 번만**(타임아웃 넉넉히) 한다.
+- `add_repo`(owner=thisisynlee, repo=portfolio, access=push) 로 클라우드에 저장소를 붙이고
+  `git clone --depth 1 https://github.com/thisisynlee/portfolio /home/claude/portfolio` 를 **한 번만**(타임아웃 넉넉히) 한다.
   이미 있으면 다시 받지 말고 `git -C /home/claude/portfolio fetch --depth=1 origin main && git -C /home/claude/portfolio reset --hard origin/main`.
 
 **갱신할 때마다:**
@@ -136,7 +136,7 @@ _backup/          예전 버전 (공개하지 않음)
 
 **공개 주소 확인 한계:** 이 환경에서는 `github.io` 와 GitHub 설정(API) 조회가 막혀 있어 사이트가 실제로 반영됐는지 직접 볼 수 없다.
 그래서 올린 뒤에는 "1~2분 후 사이트를 새로고침해서 확인해 주세요" 라고 안내한다.
-사이트 주소(사용자 확인 완료): https://thisishiyens.github.io/portfolio/
+사이트 주소(사용자 확인 완료): https://thisisynlee.github.io/portfolio/
 (이 도구로 열면 index.html 뼈대만 보이고, 이름·이메일·작업물은 자바스크립트로 채워져 확인되지 않는다. 그 부분은 사용자에게 새로고침해서 봐 달라고 안내한다.)
 
 ## 7. 새 대화를 시작할 때
@@ -157,6 +157,7 @@ _backup/          예전 버전 (공개하지 않음)
 - 사용자가 저장한 뒤 "갱신"이라고 하면 §5 절차로 올린다. 편집기에서 바꾼 글은 사용자가 직접 고친 내용이므로 덮어쓰지 않는다.
 
 ## 10. 남은 할 일 (끝나면 지우고, 새로 생기면 여기에 적는다)
+- **공개 범위 결정 대기(2026-11-29 사용자: 내일 다시 얘기하기로 함):** 지금은 2단계(주소를 알면 열림, `index.html` 의 noindex 로 검색 제외). 후보: ① 저장소 이름을 추측 불가한 이름으로 바꾸기(무료, 링크를 널리 보내기 전이 적기. 바꾸면 맥 폴더 원격 주소·og:url·og:image·CLAUDE.md §1·§6 주소를 같이 고치고 옛 주소는 안 열림) ② 회사별 비밀 폴더 링크(저장소 비공개 필요=GitHub 유료) ③ 비밀번호·초대(Cloudflare Access 등) ④ 푸터 권리 안내 글귀(미정, 사용자가 원할 때). 사용자가 결정하기 전에는 바꾸지 않는다.
 - 완료: ddazua 내용 교체(2026-11-28), 이미지 속 숫자 대조(사용자가 생략 결정), BlerOn "시안" 표현(그대로 두기로 함)
 
 ## 11. 되돌리기 기준점
