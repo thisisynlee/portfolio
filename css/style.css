@@ -176,7 +176,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #111; --text: #f2f2f2; --desc: #c7c7c7; --muted: #8f8f8f; --line: #2a2a2a; --ph: #1d1d1d;
-    --bar-bg: rgba(17, 17, 17, .9); --arr-bg: rgba(17, 17, 17, .5); --tag-text: #b5b5b5; --hl: rgba(233, 237, 255, .22); --lightbox: rgba(17, 17, 17, .96);
+    --bar-bg: rgba(17, 17, 17, .9); --arr-bg: rgba(17, 17, 17, .5); --tag-text: #b5b5b5; --hl: rgba(233, 237, 255, .1); --lightbox: rgba(17, 17, 17, .96);
     color-scheme: dark;
   }
 }
